@@ -9,6 +9,11 @@
     nix.settings.trusted-users = ["alpyg"];
     networking.hostName = "yutu";
 
+    nix.settings = {
+      cores = 12;
+      max-jobs = 8;
+    };
+
     hardware.graphics = {
       enable = true;
       enable32Bit = true;

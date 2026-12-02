@@ -6,7 +6,10 @@
 
     programs.nixcord = {
       enable = true;
-      discord.vencord.enable = true;
+      discord = {
+        vencord.enable = true;
+        openASAR.enable = false;
+      };
       config = {
         frameless = true;
         plugins = {

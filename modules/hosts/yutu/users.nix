@@ -19,6 +19,7 @@
       self.homeModules.dev
       self.homeModules.nixcord
       self.homeModules.gaming
+      self.homeModules.llm
     ];
 
     nixpkgs = {
@@ -91,7 +92,7 @@
       kdePackages.kservice
       kdePackages.polkit-kde-agent-1
 
-      # stremio-linux-shell
+      stremio-linux-shell
       kicad
       blender
       openscad

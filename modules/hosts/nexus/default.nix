@@ -21,6 +21,7 @@
       self.nixosModules.vaultwarden
       self.nixosModules.kavita
       # self.nixosModules.obsidian
+      # self.nixosModules.ferrofin
     ];
   };
 

@@ -14,7 +14,6 @@
     programs.lazygit.enable = true;
     programs.direnv = {
       enable = true;
-      # enableFishIntegration = true;
       nix-direnv.enable = true;
     };
 
@@ -28,48 +27,20 @@
     };
 
     home.packages = with pkgs; [
-      # bun
+      bun
       dbeaver-bin
-      # dotnet-sdk
-      # gcc
-      # gnumake
-      # go
-      # godot_4
       lazydocker
       zellij
       libnotify
       mask
-      # mprocs
-      # nixfmt
-      # hyperfine
-      # rustup
-      # rusty-man
       tokei
-      # vrc-get
-      # zig
-      # zls
-      # renderdoc
+      zig
+      zls
       watchexec
       typst
 
       opencode
       claude-code
-
-      # language servers
-      # csharp-ls
-      # docker-language-server
-      # fish-lsp
-      # gopls
-      # jdt-language-server
-      # kotlin-language-server
-      # libclang
-      # marksman
-      # nixd
-      # omnisharp-roslyn
-      # ruff
-      # typescript-language-server
-      # wgsl-analyzer
-      # yaml-language-server
     ];
   };
 }

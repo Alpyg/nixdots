@@ -7,9 +7,22 @@
       };
     };
 
-    programs.kitty = {
+    programs.foot = {
       enable = true;
-      font.size = lib.mkForce 8;
+      server.enable = true;
+      settings = lib.mkForce {
+        main = {
+          "dpi-aware" = "yes";
+          font = "DejaVu Sans Mono:size=8";
+          term = "xterm-256color";
+        };
+        mouse = {
+          hide-when-typing = "yes";
+        };
+        scrollback = {
+          lines = 100000;
+        };
+      };
     };
 
     programs.btop = {

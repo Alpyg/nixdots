@@ -42,6 +42,9 @@
 
     vortex.url = "github:Alpyg/vortex-nix";
     vortex.inputs.nixpkgs.follows = "nixpkgs";
+
+    strata.url = "/mnt/x/Dev/Strata";
+    strata.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   nixConfig = {

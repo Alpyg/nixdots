@@ -824,6 +824,7 @@
         "nvf": "nvf",
         "pi": "pi",
         "sops": "sops",
+        "strata": "strata",
         "stylix": "stylix",
         "umbriel": "umbriel",
         "vortex": "vortex",
@@ -848,6 +849,41 @@
       "original": {
         "owner": "Mic92",
         "repo": "sops-nix",
+        "type": "github"
+      }
+    },
+    "strata": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "strata-src": "strata-src"
+      },
+      "locked": {
+        "lastModified": 1796717183,
+        "narHash": "sha256-KAB83lNqi6U+lsu2m7D1oXDa6v/r6ZbLo4eAm9YBt1Q=",
+        "path": "/mnt/x/Dev/Strata",
+        "type": "path"
+      },
+      "original": {
+        "path": "/mnt/x/Dev/Strata",
+        "type": "path"
+      }
+    },
+    "strata-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796691987,
+        "narHash": "sha256-R6x4TS2vj+8aZYD5hf2Jh5QJ5G9BGKelgNyRwxhM6f0=",
+        "owner": "Niko1221",
+        "repo": "Strata",
+        "rev": "3f72fa282604d2405e00a73c928c5076bc0c0df0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Niko1221",
+        "ref": "v0.2.29",
+        "repo": "Strata",
         "type": "github"
       }
     },

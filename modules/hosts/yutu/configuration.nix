@@ -19,8 +19,8 @@
       enable32Bit = true;
       extraPackages = with pkgs; [
         intel-media-driver
-        libva-vdpau-driver
-        libvdpau-va-gl
+        vulkan-loader
+        vulkan-tools
       ];
     };
     hardware.bluetooth = {
@@ -41,6 +41,13 @@
       open = false;
       nvidiaSettings = true;
       package = config.boot.kernelPackages.nvidiaPackages.stable;
+      prime = {
+        offload.enable = true;
+        offload.enableOffloadCmd = true;
+        reverseSync.enable = true;
+        intelBusId = "PCI:0:2:0";
+        nvidiaBusId = "PCI:1:0:0";
+      };
     };
     services.xserver.videoDrivers = ["nvidia"];
     hardware.nvidia-container-toolkit.enable = true;
@@ -120,6 +127,7 @@
         T_QPA_PLATFORM = "wayland";
         GDK_BACKEND = "wayland";
         WLR_NO_HARDWARE_CURSORS = "1";
+        LIBVA_DRIVER_NAME = "iHD";
       };
     };
 

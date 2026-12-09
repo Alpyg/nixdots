@@ -6,7 +6,12 @@
   in {
     imports = [
       inputs.pi.homeModules.default
+      inputs.strata.homeModules.default
     ];
+
+    programs.strata = {
+      enable = true;
+    };
 
     home.packages = [
       llama-cpp

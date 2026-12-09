@@ -47,6 +47,9 @@
           focus_on_activate = false;
           honor_restored_maximize = false;
         };
+        drm = {
+          ignored_pci_addresses = ["0000:01:00.0"];
+        };
         output = {
           "LG Electronics 24MP56 0x0003A568" = {
             mode = "1920x1080@60";
@@ -75,7 +78,7 @@
 
         keybinds = {
           "Mod+D" = "spawn noctalia msg panel-toggle launcher";
-          "Mod+Return" = "spawn kitty";
+          "Mod+Return" = "spawn foot";
 
           "Mod+X" = "window-close";
           "Mod+I" = "overview-toggle";

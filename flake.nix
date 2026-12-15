@@ -45,6 +45,9 @@
 
     strata.url = "/mnt/x/Dev/Strata";
     strata.inputs.nixpkgs.follows = "nixpkgs";
+
+    nix-minecraft.url = "github:Infinidoge/nix-minecraft";
+    nix-minecraft.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   nixConfig = {

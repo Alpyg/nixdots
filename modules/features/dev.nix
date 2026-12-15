@@ -34,6 +34,7 @@
       libnotify
       mask
       tokei
+      jq
       zig
       zls
       watchexec

@@ -899,8 +899,8 @@
         "strata-src": "strata-src"
       },
       "locked": {
-        "lastModified": 1797210557,
-        "narHash": "sha256-D/o2NyJFAj3m6em0Fo8nxmNDhEYj+Et0rn7oY6yHHVw=",
+        "lastModified": 1797363856,
+        "narHash": "sha256-xpIqDFLJM/rcEKB3cn3CV6Y+fca/dSiYIvZK7M0ePX4=",
         "path": "/mnt/x/Dev/Strata",
         "type": "path"
       },
@@ -912,16 +912,16 @@
     "strata-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1797040077,
-        "narHash": "sha256-A1bZGvsA/KZEGDAv38KHL6/ipQZYT5x9sr32NDDWFlU=",
+        "lastModified": 1797337027,
+        "narHash": "sha256-UC1wlL4bhNqP+ejyAvgGS0IIQVqG2tIrzcinKlk3OLM=",
         "owner": "Niko1221",
         "repo": "Strata",
-        "rev": "68d642db54d4e41054f74ff09d9d173dbcaa446d",
+        "rev": "5b5df5c206da229f3b68069034b8f85d7eff482b",
         "type": "github"
       },
       "original": {
         "owner": "Niko1221",
-        "ref": "v0.2.30",
+        "ref": "v0.2.32",
         "repo": "Strata",
         "type": "github"
       }

@@ -13,6 +13,7 @@
       self.nixosModules.noctalia
 
       self.nixosModules.stylix
+      self.nixosModules.pipewire
 
       inputs.nur.modules.nixos.default
       inputs.home-manager.nixosModules.default

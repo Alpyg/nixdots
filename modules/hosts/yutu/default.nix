@@ -11,6 +11,7 @@
       self.nixosModules.yutuUsers
 
       self.nixosModules.noctalia
+      self.nixosModules.sunshine
 
       self.nixosModules.stylix
       self.nixosModules.pipewire

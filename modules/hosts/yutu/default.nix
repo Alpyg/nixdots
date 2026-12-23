@@ -20,6 +20,7 @@
       inputs.home-manager.nixosModules.default
       inputs.sops.nixosModules.sops
       inputs.nixpkgs-xr.nixosModules.nixpkgs-xr
+      inputs.droidloom.nixosModules.default
     ];
   };
 

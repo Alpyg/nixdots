@@ -14,6 +14,10 @@
       max-jobs = 8;
     };
 
+    # Run aarch64 binaries via qemu (needed to build mobile-nixos device images
+    # on this x86_64 host; see /mnt/x/Dev/mobile-nixos/docs/build.md).
+    boot.binfmt.emulatedSystems = ["aarch64-linux"];
+
     hardware.graphics = {
       enable = true;
       enable32Bit = true;
@@ -114,6 +118,11 @@
       };
     };
     systemd.user.services.wivrn.environment.DBUS_SESSION_BUS_ADDRESS = "unix:path=%t/bus";
+
+    programs.droidloom = {
+      enable = true;
+      gapps = true;
+    };
 
     environment = {
       sessionVariables = {

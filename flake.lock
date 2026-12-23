@@ -148,6 +148,27 @@
         "type": "github"
       }
     },
+    "droidloom": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798034109,
+        "narHash": "sha256-qDaoRpUwAlm3zh16Ovb62tdn+dNODPVqdHFN1NXA1vU=",
+        "owner": "denialwm",
+        "repo": "droidloom",
+        "rev": "aa59c5a377ff608d24af079b855c26a6f5f108a1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "denialwm",
+        "ref": "nixos",
+        "repo": "droidloom",
+        "type": "github"
+      }
+    },
     "firefox-addons": {
       "inputs": {
         "nixpkgs": [
@@ -850,6 +871,7 @@
     "root": {
       "inputs": {
         "disko": "disko",
+        "droidloom": "droidloom",
         "firefox-addons": "firefox-addons",
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",

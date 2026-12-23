@@ -13,7 +13,6 @@
   flake.homeModules.alpyg = {pkgs, ...}: {
     imports = [
       self.homeModules.base
-      self.homeModules.stylix
       self.homeModules.noctalia
       self.homeModules.browser
       self.homeModules.dev
@@ -21,7 +20,6 @@
       self.homeModules.gaming
       self.homeModules.llm
     ];
-
     nixpkgs = {
       overlays = [
         inputs.nur.overlays.default

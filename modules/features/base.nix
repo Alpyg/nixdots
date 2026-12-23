@@ -1,10 +1,13 @@
-{...}: {
+{self, ...}: {
   flake.nixosModules.base = {
     pkgs,
     config,
-    lib,
     ...
   }: {
+    imports = [
+      self.nixosModules.stylix
+    ];
+
     environment.variables.GLFW_IM_MODULE = "ibus";
 
     nix.settings = {
@@ -62,6 +65,6 @@
 
     fonts.packages = with pkgs; [nerd-fonts.noto];
 
-    system.stateVersion = "26.05";
+    system.stateVersion = "26.11";
   };
 }

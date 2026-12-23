@@ -10,17 +10,15 @@
       self.nixosModules.yutuHardware
       self.nixosModules.yutuUsers
 
-      self.nixosModules.noctalia
-      self.nixosModules.sunshine
-
-      self.nixosModules.stylix
-      self.nixosModules.pipewire
-
       inputs.nur.modules.nixos.default
       inputs.home-manager.nixosModules.default
       inputs.sops.nixosModules.sops
       inputs.nixpkgs-xr.nixosModules.nixpkgs-xr
       inputs.droidloom.nixosModules.default
+
+      self.nixosModules.noctalia
+      self.nixosModules.sunshine
+      self.nixosModules.pipewire
     ];
   };
 

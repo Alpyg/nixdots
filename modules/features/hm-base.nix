@@ -1,5 +1,13 @@
-{lib, ...}: {
+{
+  self,
+  lib,
+  ...
+}: {
   flake.homeModules.base = {pkgs, ...}: {
+    imports = [
+      self.homeModules.stylix
+    ];
+
     programs.fish = {
       enable = true;
       shellAliases = {
@@ -111,6 +119,6 @@
       builtins.readFile "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
 
     systemd.user.startServices = "sd-switch";
-    home.stateVersion = "26.05";
+    home.stateVersion = "26.11";
   };
 }

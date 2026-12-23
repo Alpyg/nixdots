@@ -10,8 +10,6 @@
       self.nixosModules.nexusHardware
       self.nixosModules.nexusUsers
 
-      self.nixosModules.stylix
-
       inputs.home-manager.nixosModules.default
       inputs.sops.nixosModules.sops
 

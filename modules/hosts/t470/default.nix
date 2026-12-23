@@ -10,13 +10,11 @@
       self.nixosModules.t470Hardware
       self.nixosModules.t470Users
 
-      self.nixosModules.noctalia
-
-      self.nixosModules.stylix
-
       inputs.nur.modules.nixos.default
       inputs.home-manager.nixosModules.default
       inputs.sops.nixosModules.sops
+
+      self.nixosModules.noctalia
     ];
   };
 

@@ -7,15 +7,11 @@
     pkgs = import inputs.nixpkgs {system = "x86_64-linux";};
     modules = [
       self.homeModules.nexus
+      self.homeModules.base
     ];
   };
 
   flake.homeModules.nexus = {pkgs, ...}: {
-    imports = [
-      self.homeModules.base
-      self.homeModules.stylix
-    ];
-
     home = {
       username = "nexus";
       homeDirectory = "/home/nexus";

@@ -885,7 +885,7 @@
         "nvf": "nvf",
         "pi": "pi",
         "sops": "sops",
-        "strata": "strata",
+        "strata-src": "strata-src",
         "stylix": "stylix",
         "umbriel": "umbriel",
         "vortex": "vortex",
@@ -913,37 +913,19 @@
         "type": "github"
       }
     },
-    "strata": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "strata-src": "strata-src"
-      },
-      "locked": {
-        "lastModified": 1797363856,
-        "narHash": "sha256-xpIqDFLJM/rcEKB3cn3CV6Y+fca/dSiYIvZK7M0ePX4=",
-        "path": "/mnt/x/Dev/Strata",
-        "type": "path"
-      },
-      "original": {
-        "path": "/mnt/x/Dev/Strata",
-        "type": "path"
-      }
-    },
     "strata-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1797337027,
-        "narHash": "sha256-UC1wlL4bhNqP+ejyAvgGS0IIQVqG2tIrzcinKlk3OLM=",
+        "lastModified": 1797990805,
+        "narHash": "sha256-8lhTrnf6jbnPrZYgoqADxSPjS8g3driffUm0sJe1dJg=",
         "owner": "Niko1221",
         "repo": "Strata",
-        "rev": "5b5df5c206da229f3b68069034b8f85d7eff482b",
+        "rev": "715c2c3b1d19d4b87b1a930e20a3286d25765d11",
         "type": "github"
       },
       "original": {
         "owner": "Niko1221",
-        "ref": "v0.2.32",
+        "ref": "v0.2.40",
         "repo": "Strata",
         "type": "github"
       }

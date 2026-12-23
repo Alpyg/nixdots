@@ -43,14 +43,16 @@
     vortex.url = "github:Alpyg/vortex-nix";
     vortex.inputs.nixpkgs.follows = "nixpkgs";
 
-    strata.url = "/mnt/x/Dev/Strata";
-    strata.inputs.nixpkgs.follows = "nixpkgs";
-
     nix-minecraft.url = "github:Infinidoge/nix-minecraft";
     nix-minecraft.inputs.nixpkgs.follows = "nixpkgs";
 
     droidloom.url = "github:denialwm/droidloom/nixos";
     droidloom.inputs.nixpkgs.follows = "nixpkgs";
+
+    strata-src = {
+      url = "github:Niko1221/Strata/v0.2.40";
+      flake = false;
+    };
   };
 
   nixConfig = {

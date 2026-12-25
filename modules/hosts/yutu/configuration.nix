@@ -119,6 +119,11 @@
     };
     systemd.user.services.wivrn.environment.DBUS_SESSION_BUS_ADDRESS = "unix:path=%t/bus";
 
+    virtualisation.waydroid = {
+      enable = true;
+      package = pkgs.waydroid-nftables;
+    };
+
     programs.droidloom = {
       enable = true;
       gapps = true;

@@ -4,36 +4,48 @@
       inputs.nixcord.homeModules.nixcord
     ];
 
+    nixpkgs.overlays = [
+      (final: _prev: {
+        pnpm_11_27_0 = final.pnpm_11;
+      })
+    ];
+
     programs.nixcord = {
       enable = true;
-      discord = {
-        vencord.enable = true;
-        openASAR.enable = false;
+      discord.phoenix = {
+        enable = true;
+        clientMod = "sunbird";
+        sunbird.package = let
+          sunbird = pkgs.callPackage "${inputs.nixcord.outPath}/pkgs/sunbird" {};
+        in
+          sunbird.overrideAttrs (_: {
+            patchFlags = ["-p1" "--fuzz=2"];
+          });
       };
       config = {
         frameless = true;
-        plugins = {
-          betterFolders.enable = true;
-          betterRoleContext.enable = true;
-          betterRoleDot.enable = true;
-          callTimer.enable = true;
-          clearUrls.enable = true;
-          crashHandler.enable = true;
-          fakeNitro.enable = true;
-          imageZoom = {
+        plugins.sunbird = {
+          better-folders.enable = true;
+          # betterRoleContext.enable = true;
+          # betterRoleDot.enable = true;
+          call-timer.enable = true;
+          clear-urls.enable = true;
+          # crashHandler.enable = true;
+          fakenitro.enable = true;
+          image-zoom = {
             enable = true;
             zoom = 3.0;
             size = 700.0;
           };
-          memberCount.enable = true;
-          messageLogger = {
+          member-count.enable = true;
+          message-logger = {
             enable = true;
             ignoreSelf = true;
             ignoreBots = true;
           };
-          pinDms.enable = true;
-          silentTyping.enable = true;
-          typingIndicator.enable = true;
+          pin-dms.enable = true;
+          silent-typing.enable = true;
+          # typingIndicator.enable = true;
         };
       };
     };

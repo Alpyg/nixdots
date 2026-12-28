@@ -6,13 +6,17 @@
 nix flake update
 ```
 
-## cg
+## cg [host]
 
-> Collect Garbage
+> Collect Garbage on the given host, defaults to this machine
 
 ```sh
-sudo nix-collect-garbage -d
-nix-collect-garbage -d
+host=${host:-$(hostname)}
+if [ "$host" = "$(hostname)" ]; then
+    sudo nix-collect-garbage -d && nix-collect-garbage -d
+else
+    ssh root@$host 'sudo nix-collect-garbage -d && nix-collect-garbage -d'
+fi
 ```
 
 ## test (host)

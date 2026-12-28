@@ -30,6 +30,9 @@
         "wheel"
         "storage"
       ];
+      openssh.authorizedKeys.keys = [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBJ22l6WkCClRwfL1PyqxnrX4xbAHN99rMNhMBffwR4w alpyg@yutu"
+      ];
     };
     home-manager.users.alpyg = self.homeModules.alpyg;
   };

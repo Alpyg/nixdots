@@ -93,7 +93,7 @@
           };
 
           api = {
-            dashboard = true;
+            dashboard = false;
             insecure = false;
           };
 

@@ -50,7 +50,7 @@
     droidloom.inputs.nixpkgs.follows = "nixpkgs";
 
     strata-src = {
-      url = "github:Niko1221/Strata/v0.2.40";
+      url = "github:Niko1221/Strata/v0.2.44";
       flake = false;
     };
   };

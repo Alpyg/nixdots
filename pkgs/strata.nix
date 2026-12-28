@@ -348,7 +348,7 @@
 
       src = "${inputs.strata-src}/app/host";
 
-      npmDepsHash = "sha256-4oy7YPkbJTSGxyLO2vVtanVZFH1y2te9JvpuBJ0irBo=";
+      npmDepsHash = "sha256-2He8YrZPODjLovIaEvb7Cyxg1Mz1I4xsb0h2HKGY3PI=";
       npmBuildScript = "build";
 
       postInstall = ''

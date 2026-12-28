@@ -13,12 +13,12 @@
 
       inputs.home-manager.nixosModules.default
       inputs.sops.nixosModules.sops
+
+      self.nixosModules.mc-proxy
     ];
   };
 
   flake.nixosModules.zenithUsers = {...}: {
-    # No SSH authorizedKeys: zenith uses Tailscale SSH only (tailnet identity,
-    # not authorized_keys). See docs/hardening-plan.md.
     users.users.zenith = {
       isNormalUser = true;
       extraGroups = ["wheel"];

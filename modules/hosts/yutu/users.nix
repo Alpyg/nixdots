@@ -12,11 +12,8 @@
 
   flake.homeModules.alpyg = {pkgs, ...}: {
     imports = [
-      self.homeModules.base
-      self.homeModules.noctalia
-      self.homeModules.browser
+      self.homeModules.desktop
       self.homeModules.dev
-      self.homeModules.nixcord
       self.homeModules.gaming
       self.homeModules.llm
     ];
@@ -47,60 +44,25 @@
 
     services.kdeconnect.enable = true;
 
+    # Host-specific extras; shared desktop apps come from homeModules.desktop
     home.packages = with pkgs; [
-      zoxide
       libnotify
-      xclip
-      flameshot
-      playerctl
-      catppuccin-fcitx5
-      p7zip
-      unzip
-      unrar
-      thunderbird
-      brave
       vlc
-      mpv
-      syncplay
       calibre
       unityhub
       alcom
       goverlay
-      prismlauncher
       osu-lazer
-      obsidian
       prusa-slicer
-      libsForQt5.qt5ct
-      kdePackages.qt6ct
-      kdePackages.breeze-gtk
-      kdePackages.breeze-icons
-      kdePackages.qtstyleplugin-kvantum
-      kdePackages.kdegraphics-thumbnailers
-      kdePackages.ffmpegthumbs
-      kdePackages.qtimageformats
-      kdePackages.qtsvg
-      kdePackages.ark
-      kdePackages.gwenview
-      kdePackages.dolphin
-      kdePackages.kate
-      kdePackages.kio
-      kdePackages.kio-fuse
-      kdePackages.filelight
-      kdePackages.ktorrent
-      kdePackages.kservice
-      kdePackages.polkit-kde-agent-1
-
       stremio-linux-shell
       kicad
       blender
       openscad
       # freecad
-      sops
-      anki
       gimp
       r2modman
       blockbench
-      inputs.nvf.packages.${pkgs.stdenv.hostPlatform.system}.default
+      self.packages.${pkgs.stdenv.hostPlatform.system}.nvim
     ];
 
     xdg.mimeApps.defaultApplications = {

@@ -5,7 +5,7 @@
 }: {
   flake.nixosConfigurations.t470 = inputs.nixpkgs.lib.nixosSystem {
     modules = [
-      self.nixosModules.base
+      self.nixosModules.desktop
       self.nixosModules.t470Configuration
       self.nixosModules.t470Hardware
       self.nixosModules.t470Users
@@ -13,8 +13,6 @@
       inputs.nur.modules.nixos.default
       inputs.home-manager.nixosModules.default
       inputs.sops.nixosModules.sops
-
-      self.nixosModules.noctalia
     ];
   };
 

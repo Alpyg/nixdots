@@ -24,7 +24,6 @@
 
     networking = {
       nftables.enable = true;
-      networkmanager.enable = true;
       firewall = {
         enable = true;
         trustedInterfaces = [config.services.tailscale.interfaceName];
@@ -54,9 +53,6 @@
       "kernel.yama.ptrace_scope" = 1;
       "net.ipv4.tcp_syncookies" = 1;
     };
-    boot.loader.systemd-boot.enable = true;
-    boot.loader.efi.canTouchEfiVariables = true;
-    boot.supportedFilesystems = ["ntfs"];
 
     sops.defaultSopsFile = ./../../secrets.yml;
     sops.defaultSopsFormat = "yaml";
@@ -74,20 +70,8 @@
       LoginGraceTime = 30;
     };
 
-    services.udisks2.enable = true;
-
     time.timeZone = "America/Toronto";
     i18n.defaultLocale = "en_US.UTF-8";
-
-    security.rtkit.enable = true;
-    services.pipewire = {
-      enable = true;
-      alsa.enable = true;
-      alsa.support32Bit = true;
-      pulse.enable = true;
-    };
-
-    fonts.packages = with pkgs; [nerd-fonts.noto];
 
     system.stateVersion = "26.11";
   };

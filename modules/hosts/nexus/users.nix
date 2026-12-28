@@ -6,12 +6,16 @@
   flake.homeConfigurations.nexus = inputs.home-manager.lib.homeManagerConfiguration {
     pkgs = import inputs.nixpkgs {system = "x86_64-linux";};
     modules = [
+      # homeModules.base comes in via homeModules.nexus (which imports it)
       self.homeModules.nexus
-      self.homeModules.base
     ];
   };
 
   flake.homeModules.nexus = {pkgs, ...}: {
+    imports = [
+      self.homeModules.base
+    ];
+
     home = {
       username = "nexus";
       homeDirectory = "/home/nexus";
@@ -27,7 +31,7 @@
       p7zip
       unzip
       sops
-      inputs.nvf.packages.${pkgs.stdenv.hostPlatform.system}.default
+      self.packages.${pkgs.stdenv.hostPlatform.system}.nvim
     ];
   };
 }

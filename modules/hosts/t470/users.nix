@@ -12,12 +12,8 @@
 
   flake.homeModules.t470 = {pkgs, ...}: {
     imports = [
-      self.homeModules.base
-      self.homeModules.stylix
-      self.homeModules.noctalia
-      self.homeModules.browser
+      self.homeModules.desktop
       self.homeModules.dev
-      self.homeModules.nixcord
     ];
 
     nixpkgs = {
@@ -47,45 +43,9 @@
 
     services.kdeconnect.enable = true;
 
+    # Host-specific extras; shared desktop apps come from homeModules.desktop
     home.packages = with pkgs; [
-      zoxide
-      xclip
-      flameshot
-      playerctl
-      catppuccin-fcitx5
-      p7zip
-      unzip
-      unrar
-      thunderbird
-      brave
-      mpv
-      syncplay
-      prismlauncher
-      obsidian
-      libsForQt5.qt5ct
-      kdePackages.qt6ct
-      kdePackages.breeze-gtk
-      kdePackages.breeze-icons
-      kdePackages.qtstyleplugin-kvantum
-      kdePackages.kdegraphics-thumbnailers
-      kdePackages.ffmpegthumbs
-      kdePackages.qtimageformats
-      kdePackages.qtsvg
-      kdePackages.ark
-      kdePackages.gwenview
-      kdePackages.dolphin
-      kdePackages.kate
-      kdePackages.kio
-      kdePackages.kio-fuse
-      kdePackages.filelight
-      kdePackages.ktorrent
-      kdePackages.kservice
-      kdePackages.polkit-kde-agent-1
-
-      # stremio-linux-shell
-      sops
-      anki
-      inputs.nvf.packages.${pkgs.stdenv.hostPlatform.system}.default
+      self.packages.${pkgs.stdenv.hostPlatform.system}.nvim
     ];
   };
 }

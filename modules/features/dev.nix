@@ -39,9 +39,6 @@
       zls
       watchexec
       typst
-
-      opencode
-      claude-code
     ];
   };
 }

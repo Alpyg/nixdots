@@ -18,6 +18,7 @@
       winetricks
       protontricks
       steamtinkerlaunch
+      mangohud
       lsfg-vk
       lsfg-vk-ui
       protonup-rs

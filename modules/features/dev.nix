@@ -11,11 +11,12 @@
       };
     };
     programs.gh.enable = true;
+
     programs.lazygit.enable = true;
-    programs.direnv = {
-      enable = true;
-      nix-direnv.enable = true;
-    };
+    programs.lazydocker.enable = true;
+    programs.lazysql.enable = true;
+
+    programs.zellij.enable = true;
 
     programs.tmux.enable = true;
     programs.tmux.mouse = true;
@@ -26,19 +27,19 @@
       enableFishIntegration = true;
     };
 
+    programs.bun.enable = true;
+    programs.jq.enable = true;
+
     home.packages = with pkgs; [
-      bun
-      dbeaver-bin
-      lazydocker
-      zellij
-      libnotify
       mask
       tokei
-      jq
       zig
       zls
       watchexec
       typst
+
+      libnotify
+      dbeaver-bin
     ];
   };
 }

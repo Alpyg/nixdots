@@ -2,6 +2,7 @@
   flake.nixosModules.zenithConfiguration = {lib, ...}: {
     networking.hostName = "zenith";
 
+    sops.age.keyFile = "/home/zenith/.config/sops/age/keys.txt";
     nix.settings.trusted-users = ["zenith"];
 
     networking.useNetworkd = true;

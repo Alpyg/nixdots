@@ -5,49 +5,45 @@
     lib,
     ...
   }: let
-    inherit (lib) listToAttrs nameValuePair mkOption types;
+    inherit (lib) mkOption types;
 
     cfg = config.services.traefik;
 
     mkRoutes = routes: let
-      toRouter = r: let
+      toRouter = name: r: let
         resolver = r.certResolver or "letsencrypt";
       in
-        nameValuePair "${r.name}-router" (
-          {
-            rule = "Host(`${r.domain}`)";
-            entryPoints = [
-              (
-                if resolver != null
-                then "websecure"
-                else "web"
-              )
-            ];
-            service = "${r.name}-service";
-          }
-          // lib.optionalAttrs (resolver != null) {tls.certResolver = resolver;}
-        );
-
-      toService = r:
-        nameValuePair "${r.name}-service" {
-          loadBalancer.servers = [
-            {
-              url =
-                if r.address != null
-                then r.address
-                else "http://127.0.0.1:${toString r.port}";
-            }
+        {
+          rule = "Host(`${r.domain}`)";
+          entryPoints = [
+            (
+              if resolver != null
+              then "websecure"
+              else "web"
+            )
           ];
-        };
+          service = name;
+        }
+        // lib.optionalAttrs (resolver != null) {tls.certResolver = resolver;};
+
+      toService = _: r: {
+        loadBalancer.servers = [
+          {
+            url =
+              if r.address != null
+              then r.address
+              else "http://127.0.0.1:${toString r.port}";
+          }
+        ];
+      };
     in {
-      http.routers = listToAttrs (map toRouter routes);
-      http.services = listToAttrs (map toService routes);
+      http.routers = lib.mapAttrs toRouter routes;
+      http.services = lib.mapAttrs toService routes;
     };
   in {
     options.services.traefik.routes = mkOption {
-      type = types.listOf (types.submodule {
+      type = types.attrsOf (types.submodule {
         options = {
-          name = mkOption {type = types.str;};
           domain = mkOption {type = types.str;};
           port = mkOption {
             type = types.port;
@@ -65,8 +61,8 @@
           };
         };
       });
-      default = [];
-      description = "Traefik routers/services to generate.";
+      default = {};
+      description = "Traefik routers/services to generate. Attribute names become router/service names.";
     };
 
     config = {
@@ -75,6 +71,28 @@
       sops.secrets."traefik/env".owner = "traefik";
       services.traefik = {
         enable = true;
+
+        routes = {
+          adguard = {
+            domain = "adguard.alpyg.dev";
+            address = "http://nexus:60000";
+            certResolver = "letsencrypt";
+          };
+          vaultwarden = {
+            domain = "vaultwarden.alpyg.dev";
+            address = "http://nexus:60001";
+            certResolver = "letsencrypt";
+          };
+          kavita = {
+            domain = "kavita.alpyg.dev";
+            address = "http://nexus:60003";
+          };
+
+          bami = {
+            domain = "bami.alpyg.dev";
+            address = "http://zenith:60000";
+          };
+        };
 
         environmentFiles = [config.sops.secrets."traefik/env".path];
 

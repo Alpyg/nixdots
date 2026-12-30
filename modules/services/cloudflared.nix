@@ -1,10 +1,10 @@
 {...}: {
   flake.nixosModules.cloudflared = {config, ...}: {
-    sops.secrets."cloudflared/tunnel" = {owner = "nexus";};
+    sops.secrets."cloudflared/tunnel" = {owner = "zenith";};
     services.cloudflared = {
       enable = true;
       tunnels = {
-        "nexus-traefik" = {
+        "zenith-traefik" = {
           credentialsFile = config.sops.secrets."cloudflared/tunnel".path;
           ingress = {
             "*.alpyg.dev" = "http://127.0.0.1:80";

@@ -2,14 +2,6 @@
   flake.nixosModules.adguard = {pkgs, ...}: let
     port = 60000;
   in {
-    services.traefik.routes = [
-      {
-        name = "adguard";
-        domain = "adguard.alpyg.dev";
-        port = port;
-        certResolver = "letsencrypt";
-      }
-    ];
     services.adguardhome = {
       enable = true;
 

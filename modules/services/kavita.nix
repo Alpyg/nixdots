@@ -6,14 +6,6 @@
   }: let
     port = 60003;
   in {
-    services.traefik.routes = [
-      {
-        name = "kavita";
-        domain = "kavita.alpyg.dev";
-        port = port;
-      }
-    ];
-
     sops.secrets."kavita/token".owner = "kavita";
     services.kavita = {
       enable = true;

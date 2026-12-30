@@ -89,7 +89,7 @@
           };
 
           bami = {
-            domain = "bami.alpyg.dev";
+            domain = "vermilio.alpyg.dev";
             address = "http://zenith:60000";
           };
         };

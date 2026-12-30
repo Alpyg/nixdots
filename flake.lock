@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "bami": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798660384,
+        "narHash": "sha256-R7zVnf1jGuQ0s8qx3uKtTbAl2NunDKa0QlIXuDViRiE=",
+        "ref": "refs/heads/main",
+        "rev": "9072a1e68829bbced1a6a5d2dd158e519ec4c32d",
+        "revCount": 23,
+        "type": "git",
+        "url": "file:///mnt/x/Dev/wynn/bami"
+      },
+      "original": {
+        "type": "git",
+        "url": "file:///mnt/x/Dev/wynn/bami"
+      }
+    },
     "base16": {
       "inputs": {
         "fromYaml": "fromYaml",
@@ -842,6 +862,7 @@
     },
     "root": {
       "inputs": {
+        "bami": "bami",
         "disko": "disko",
         "droidloom": "droidloom",
         "firefox-addons": "firefox-addons",

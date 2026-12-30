@@ -17,6 +17,7 @@
       self.nixosModules.traefik
       self.nixosModules.cloudflared
       self.nixosModules.mc-proxy
+      self.nixosModules.bami
     ];
   };
 

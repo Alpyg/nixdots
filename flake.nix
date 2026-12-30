@@ -49,6 +49,9 @@
     droidloom.url = "github:denialwm/droidloom/nixos";
     droidloom.inputs.nixpkgs.follows = "nixpkgs";
 
+    bami.url = "git+file:///mnt/x/Dev/wynn/bami";
+    bami.inputs.nixpkgs.follows = "nixpkgs";
+
     strata-src = {
       url = "github:Niko1221/Strata/v0.2.44";
       flake = false;

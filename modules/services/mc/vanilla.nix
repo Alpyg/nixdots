@@ -10,6 +10,7 @@
 
       servers.vanilla = {
         enable = true;
+        autoStart = false;
         package = pkgs.fabricServers.fabric-26_3.override {
           jre_headless = pkgs.openjdk25_headless;
         };

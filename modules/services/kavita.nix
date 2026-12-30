@@ -12,9 +12,9 @@
       settings = {
         IpAddresses = "0.0.0.0";
         Port = port;
+        TokenKey = "@token_key@";
       };
-
-      tokenKeyFile = config.sops.secrets."kavita/token".path;
+      credentials.token_key = config.sops.secrets."kavita/token".path;
     };
   };
 }
